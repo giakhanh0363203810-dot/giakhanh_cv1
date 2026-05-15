@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Gia Khánh - Kỹ thuật Xây dựng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+    
+    <style>
+        /* --- Cài đặt cơ bản --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: 'Nunito', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- HIỆU ỨNG NỀN CHUYỂN MÀU ĐỘNG --- */
+        body {
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a18cd1, #fbc2eb, #8fd3f4, #84fab0);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- THANH ĐIỀU HƯỚNG --- */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            padding: 20px 5%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .nav-logo { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .nav-links { list-style: none; display: flex; gap: 20px; }
+        .nav-links a { color: #fff; text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 0.9rem; transition: 0.3s; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+        .nav-links a:hover { color: #ffeaa7; text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
+
+        /* --- KHUNG KÍNH MỜ --- */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            padding: 40px;
+            margin-bottom: 40px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-panel:hover { transform: translateY(-5px); box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.3); }
+
+        /* --- BỐ CỤC CHUNG --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 100px 20px 50px; }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            display: flex; align-items: center; justify-content: space-between;
+            min-height: 80vh; gap: 50px; flex-wrap: wrap; margin-top: 50px;
+        }
+        .hero-text { flex: 1; min-width: 300px; }
+        .hero-text h1 {
+            font-family: 'Montserrat', sans-serif; font-size: 4rem; font-weight: 800;
+            line-height: 1.1; margin-bottom: 10px; text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+        .hero-text h2 { font-size: 1.5rem; font-weight: 400; margin-bottom: 20px; color: #fdfbfb; text-shadow: 1px 1px 4px rgba(0,0,0,0.2); }
+        .hero-text p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 30px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        
+        .hero-image {
+            flex: 1; display: flex; justify-content: center; align-items: center; position: relative;
+        }
+        .img-wrapper {
+            position: relative; width: 350px; height: 350px;
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; 
+            padding: 10px;
+            background: linear-gradient(45deg, #fff, rgba(255,255,255,0.2));
+            animation: float 6s ease-in-out infinite, morph 8s ease-in-out infinite;
+        }
+        .img-wrapper img {
+            width: 100%; height: 100%; object-fit: cover; 
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: morph 8s ease-in-out infinite;
+        }
+        
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        /* --- TIÊU ĐỀ CÁC MỤC --- */
+        .section-title {
+            font-family: 'Montserrat', sans-serif; font-size: 2.5rem; text-align: center;
+            margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* --- KỸ NĂNG & CÔNG CỤ --- */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .skill-card {
+            background: rgba(255, 255, 255, 0.2); border-radius: 15px; padding: 25px;
+            text-align: center; border: 1px solid rgba(255,255,255,0.4);
+            transition: 0.3s; cursor: default;
+        }
+        .skill-card:hover { background: rgba(255, 255, 255, 0.4); transform: scale(1.05); }
+        .skill-card i { font-size: 3rem; margin-bottom: 15px; text-shadow: 2px 2px 5px rgba(0,0,0,0.2); }
+        .skill-card h3 { font-size: 1.2rem; font-family: 'Montserrat', sans-serif; }
+
+        /* --- THÀNH TỰU --- */
+        .achievement-list { display: flex; flex-direction: column; gap: 25px; }
+        
+        .achieve-item {
+            display: flex; gap: 20px; align-items: center; justify-content: space-between;
+            background: rgba(0, 0, 0, 0.1); padding: 20px; border-radius: 15px;
+            border-left: 5px solid #fff; transition: 0.3s;
+        }
+        .achieve-item:hover { background: rgba(0, 0, 0, 0.2); border-left-color: #ffeaa7; }
+        
+        .achieve-info { display: flex; gap: 20px; align-items: flex-start; flex: 1; }
+        .achieve-icon { font-size: 2rem; width: 50px; text-align: center; margin-top: 5px; }
+        .achieve-content h3 { font-family: 'Montserrat', sans-serif; margin-bottom: 8px; font-size: 1.3rem; line-height: 1.4; }
+        .achieve-content p { font-size: 1rem; line-height: 1.5; }
+        
+        .achieve-image {
+            width: 220px; height: 140px; border-radius: 10px; overflow: hidden;
+            flex-shrink: 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        .achieve-image img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;
+            cursor: pointer; 
+        }
+        .achieve-item:hover .achieve-image img { transform: scale(1.1); } 
+
+        /* --- HIỆU ỨNG PHÓNG TO ẢNH --- */
+        .modal {
+            display: none; 
+            position: fixed; z-index: 1000; padding-top: 5vh;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.85); 
+            backdrop-filter: blur(5px); justify-content: center; align-items: center;
+        }
+        .modal-content {
+            max-width: 90%; max-height: 85vh; border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: zoomIn 0.3s ease; 
+        }
+        @keyframes zoomIn {
+            from {transform: scale(0.8); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+        .close-modal {
+            position: absolute; top: 20px; right: 35px; color: #f1f1f1;
+            font-size: 40px; font-weight: bold; transition: 0.3s; cursor: pointer;
+        }
+        .close-modal:hover { color: #ff758c; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section { text-align: center; flex-direction: column-reverse; justify-content: center; }
+            .hero-text h1 { font-size: 3rem; }
+            .img-wrapper { width: 250px; height: 250px; }
+            .nav-links { display: none; } 
+            .achieve-item { flex-direction: column; align-items: flex-start; }
+            .achieve-image { width: 100%; height: 200px; margin-top: 10px; }
+        }
+
+        /* --- LIÊN HỆ --- */
+        .contact-section { text-align: center; }
+        .btn {
+            display: inline-block; padding: 15px 35px; border-radius: 30px;
+            background: rgba(255, 255, 255, 0.3); color: #fff; text-decoration: none;
+            font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.5); backdrop-filter: blur(5px);
+            transition: 0.3s; margin: 10px; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        .btn:hover { background: #fff; color: #ff758c; box-shadow: 0 0 20px rgba(255,255,255,0.5); }
+
+        /* --- ANIMATION CUỘN TRANG --- */
+        .hidden { opacity: 0; filter: blur(5px); transform: translateY(50px); transition: all 1s; }
+        .show { opacity: 1; filter: blur(0); transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo">NGUYỄN GIA KHÁNH.</div>
+        <ul class="nav-links">
+            <li><a href="#about">Giới thiệu</a></li>
+            <li><a href="#skills">Kỹ năng</a></li>
+            <li><a href="#achievements">Thành tựu</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        
+        <section id="about" class="hero-section hidden">
+            <div class="hero-text">
+                <h1>NGUYỄN GIA KHÁNH</h1>
+                <h2>Sinh viên năm 4 Kỹ thuật Xây dựng - IUH</h2>
+                <p>Là một người năng động, có tư duy quan sát và tinh thần chủ động học hỏi qua các hoạt động trải nghiệm. Tôi thành thạo tin học văn phòng và các phần mềm chuyên ngành như ETABS, AutoCAD, cùng khả năng lập trình Python vững chắc. Đặc biệt, tôi có thế mạnh trong việc ứng dụng linh hoạt AI để tối ưu hóa hiệu suất và giải quyết các bài toán kỹ thuật hiệu quả.</p>
+                <a href="#contact" class="btn"><i class="fas fa-paper-plane"></i> Liên hệ ngay</a>
+            </div>
+            <div class="hero-image">
+                <div class="img-wrapper">
+                    <img src="ngk.jpg" alt="Nguyễn Gia Khánh">
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="hidden">
+            <h2 class="section-title">Các kỹ năng và phần mềm sử dụng thành thạo</h2>
+            <div class="glass-panel">
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <i class="fas fa-compass"></i>
+                        <h3>AutoCAD 2D/3D</h3>
+                        <p>Triển khai bản vẽ kỹ thuật chi tiết.</p>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fas fa-cube"></i>
+                        <h3>ETABS & Revit</h3>
+                        <p>Mô hình hóa và phân tích kết cấu công trình.</p>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fas fa-project-diagram"></i>
+                        <h3>MS Project</h3>
+                        <p>Lập và quản lý tiến độ thi công.</p>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fas fa-robot"></i>
+                        <h3>Ứng dụng AI</h3>
+                        <p>Sử dụng AI trong xử lý hình ảnh và thiết kế đồ họa.</p>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fab fa-python"></i> 
+                        <h3>Lập trình Python</h3>
+                        <p>Viết script tự động hóa tính toán, xử lý số liệu và tối ưu hóa quy trình.</p>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fas fa-photo-video"></i> 
+                        <h3>Thiết kế & Chỉnh sửa</h3>
+                        <p>Thành thạo Photoshop và hệ sinh thái Adobe để xử lý đồ họa, edit video chuyên nghiệp.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="hidden">
+            <h2 class="section-title">Dự án & Hoạt động</h2>
+            <div class="glass-panel">
+                <div class="achievement-list">
+                    
+                    <div class="achieve-item">
+                        <div class="achieve-info">
+                            <div class="achieve-icon"><i class="fas fa-award"></i></div>
+                            <div class="achieve-content">
+                                <h3>ĐẠT SINH VIÊN 5 TỐT NĂM HỌC 2021-2022</h3>
+                                <p>Đạt thành tích sinh viên 5 tốt năm học 2021-2022 Trường Đại học Công nghiệp Thành phố Hồ Chí Minh.</p>
+                            </div>
+                        </div>
+                        <div class="achieve-image">
+                            <img src="minh-chung-1.jpg" alt="Minh chứng Sinh viên 5 tốt">
+                        </div>
+                    </div>
+
+                    <div class="achieve-item">
+                        <div class="achieve-info">
+                            <div class="achieve-icon"><i class="fas fa-star"></i></div>
+                            <div class="achieve-content">
+                                <h3>VÀO BÁN KẾT CUỘC THI BÍ THƯ CHI ĐOÀN GIỎI NĂM 2024</h3>
+                                <p>Vào bán kết cuộc thi Bí thư chi đoàn giỏi năm 2024 do Trường Đại học Công nghiệp là đơn vị tổ chức.</p>
+                            </div>
+                        </div>
+                        <div class="achieve-image">
+                            <img src="minh-chung-6.jpg" alt="Minh chứng Bí thư chi đoàn giỏi">
+                        </div>
+                    </div>
+
+                    <div class="achieve-item">
+                        <div class="achieve-info">
+                            <div class="achieve-icon"><i class="fas fa-award"></i></div>
+                            <div class="achieve-content">
+                                <h3>ĐẠT HỌC BỔNG DOANH NGHIỆP KHATOCO 2025-2026</h3>
+                                <p>Đạt học bổng doanh nghiệp Khatoco năm học 2025-2026 do Tổng công ty Khánh Việt trao tặng.</p>
+                            </div>
+                        </div>
+                        <div class="achieve-image">
+                            <img src="minh-chung-2.jpg" alt="Minh chứng Học bổng">
+                        </div>
+                    </div>
+
+                    <div class="achieve-item">
+                        <div class="achieve-info">
+                            <div class="achieve-icon"><i class="fas fa-seedling"></i></div>
+                            <div class="achieve-content">
+                                <h3>CHIẾN DỊCH MÙA HÈ XANH 2024 - IUH</h3>
+                                <p>Xã phó mặt trận xã An Nhơn, huyện Châu Thành, Tỉnh Đồng Tháp năm 2024.</p>
+                            </div>
+                        </div>
+                        <div class="achieve-image">
+                            <img src="minh-chung-3.jpg" alt="Minh chứng Mùa hè xanh">
+                        </div>
+                    </div>
+
+                    <div class="achieve-item">
+                        <div class="achieve-info">
+                            <div class="achieve-icon"><i class="fas fa-truck-monster"></i></div>
+                            <div class="achieve-content">
+                                <h3>GIÁM SÁT VIÊN CÔNG TY TNHH AN MẬU PHÁT</h3>
+                                <p>Giám sát công trình The OpusK Residence thuộc dự án phức hợp The Metropole Thủ Thiêm.</p>
+                            </div>
+                        </div>
+                        <div class="achieve-image">
+                            <img src="minh-chung-4.jpg" alt="Minh chứng Giám sát">
+                        </div>
+                    </div>
+
+                    <div class="achieve-item">
+                        <div class="achieve-info">
+                            <div class="achieve-icon"><i class="fas fa-city"></i></div>
+                            <div class="achieve-content">
+                                <h3>THAM GIA CUỘC THI "THE FUTURE CIVIL ENGINEERS 2023"</h3>
+                                <p>Tham gia cuộc thi "The future civil engineers 2023" contest do Trường Đại học Sư phạm Kỹ thuật là đơn vị tổ chức.</p>
+                            </div>
+                        </div>
+                        <div class="achieve-image">
+                            <img src="minh-chung-5.jpg" alt="Minh chứng Cuộc thi">
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="hidden contact-section">
+            <h2 class="section-title">THÔNG TIN LIÊN LẠC</h2>
+            <div class="glass-panel">
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">THÔNG TIN CHI TIẾT LIÊN HỆ QUA SĐT, EMAIL HOẶC TRANG FACEBOOK CÁ NHÂN</p>
+                <a href="mailto:giakhanh0363203810@gmail.com" class="btn"><i class="fas fa-envelope"></i> Gửi Email</a>
+                <a href="tel:0363203810" class="btn"><i class="fas fa-phone"></i> Gọi điện</a>
+                <a href="https://www.facebook.com/gkxxxx/" target="_blank" class="btn"><i class="fab fa-facebook"></i> Facebook</a>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="imageModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="zoomedImg">
+    </div>
+
+    <script>
+        // 1. Hiệu ứng hiển thị khi cuộn trang
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+        // 2. Xử lý click để phóng to ảnh
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("zoomedImg");
+        const closeBtn = document.getElementsByClassName("close-modal")[0];
+        const achieveImages = document.querySelectorAll('.achieve-image img');
+
+        achieveImages.forEach(img => {
+            img.onclick = function() {
+                modal.style.display = "flex"; 
+                modalImg.src = this.src;
+            }
+        });
+
+        // Bấm nút X để đóng
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Bấm ra ngoài ảnh để đóng
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
